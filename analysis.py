@@ -8,10 +8,18 @@ Africa Cup of Nations, and digs into WHY Morocco stands out on the World stage.
 Outputs one chart per question into charts/ and prints a findings report.
 """
 
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
+
+# resolve paths relative to this file, so the script runs from any directory
+BASE = Path(__file__).resolve().parent
+DATA = BASE / "data" / "results.csv"
+CHARTS = BASE / "charts"
+CHARTS.mkdir(exist_ok=True)
 
 # ---------------------------------------------------------------------------
 # Opta-style dark theme
@@ -37,7 +45,7 @@ plt.rcParams.update({
 # ---------------------------------------------------------------------------
 # Load and prepare
 # ---------------------------------------------------------------------------
-df = pd.read_csv("results.csv", parse_dates=["date"])
+df = pd.read_csv(DATA, parse_dates=["date"])
 df["year"] = df["date"].dt.year
 
 AFRICAN = ["Morocco", "Egypt", "Nigeria", "Cameroon", "Senegal",
@@ -71,7 +79,7 @@ def table(teams, tournament):
 
 def save(fig, name):
     fig.tight_layout()
-    fig.savefig(f"charts/{name}", dpi=150, bbox_inches="tight")
+    fig.savefig(CHARTS / name, dpi=150, bbox_inches="tight")
     plt.close(fig)
     print("saved:", name)
 

@@ -8,10 +8,10 @@ The question: *why does Morocco look better at the World Cup than its neighbours
 
 ## The data
 
-`results.csv` — one row per international match (date, teams, score, tournament,
-venue). For each team I compute a record within a competition: matches, wins,
-draws, losses, points per game (3 for a win, 1 for a draw), and goals
-scored/conceded per game.
+`data/results.csv` — one row per international match (date, teams, score,
+tournament, venue). For each team I compute a record within a competition:
+matches, wins, draws, losses, points per game (3 for a win, 1 for a draw), and
+goals scored/conceded per game.
 
 ## What I found
 
@@ -37,6 +37,19 @@ scored/conceded per game.
 | `4_attack_defence_quadrant.png` | Attack vs defence, all teams on one map |
 | `5_morocco_world_cup_story.png` | Morocco's goals scored vs conceded, each World Cup |
 | `6_afcon_vs_worldcup.png` | Does AFCON strength translate to the World Cup? |
+
+## Project structure
+
+```
+football-analysis/
+├── analysis.py        # the analysis (entry point)
+├── data/
+│   └── results.csv    # raw match data
+├── charts/            # generated charts
+├── requirements.txt
+├── LICENSE
+└── README.md
+```
 
 ## Tools
 
